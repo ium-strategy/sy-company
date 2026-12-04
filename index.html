@@ -430,6 +430,8 @@ header .btn{display:none}.org-copyright{padding-bottom:96px}.org-inner{flex-dire
   document.querySelectorAll('[data-cta]').forEach(function(a){a.addEventListener('click',function(ev){
     var loc=a.dataset.cta, apply=/ninehire\.site\/job_posting/.test(a.href||'');
     window.gaEvent('cta_click',{cta_location:loc,link_url:a.href});
+    // 한글(hwpx) 서식은 GA4 자동 다운로드 측정 대상 확장자가 아니어서 직접 전송 (PDF는 자동 측정되므로 제외 — 중복 방지)
+    if(loc==='download_hwp'){ try{ gtag('event','file_download',{file_extension:'hwpx',file_name:'2027_seoulyoungcareerence_company_notice.hwpx',link_url:a.href,cta_location:loc,transport_type:'beacon'}); }catch(e){} }
     if(!apply) return;
     var newTab=ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.button===1||a.target==='_blank';
     var href=a.href, gone=false, go=function(){ if(!gone){ gone=true; location.href=href; } };
